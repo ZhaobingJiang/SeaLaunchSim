@@ -1,0 +1,21 @@
+//
+// Original author: Jiaqing "Lance" Wang <jiaqing.wang@sjtu.edu.cn>
+// National Key Laboratory of Unmanned Aerial Vehicle Technology
+//
+material sealaunch/WaterDrop
+{
+    technique
+    {
+        pass
+        {
+            lighting off
+            scene_blend alpha_blend
+            depth_write off
+            texture_unit
+            {
+                texture water_drop.png
+            }
+        }
+    }
+}
+

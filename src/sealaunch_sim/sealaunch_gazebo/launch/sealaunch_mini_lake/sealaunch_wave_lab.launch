@@ -1,0 +1,29 @@
+<!--
+  SeaLaunchSim Wave Lab: ocean wave generation without any UAV model.
+  Loads sealaunch_wave_lab.world (ocean + islands + SkyX) and the Wave Lab
+  overlay HUD (libsealaunch_wavegui.so).  No UAV is spawned.
+-->
+<launch>
+  <arg name="world_name" default="sealaunch_wave_lab"/>
+  <arg name="gui" default="true"/>
+  <arg name="paused" default="false"/>
+  <arg name="gui_plugin" default="$(find sealaunch_gui)/lib/libsealaunch_wavegui.so"/>
+
+  <env name="GAZEBO_MODEL_PATH"
+       value="$(find sealaunch_gazebo)/models:$(find sealaunch_gazebo)/../../third_party/asv_wave_sim/asv_wave_sim_gazebo/world_models:$(find sealaunch_gazebo)/../../third_party/uuv_simulator-noetic/uuv_gazebo_worlds/models:$(optenv GAZEBO_MODEL_PATH)"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find sealaunch_gazebo)/worlds/$(arg world_name).world"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="use_sim_time" value="false"/>
+    <arg name="gui" value="false"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+    <arg name="verbose" value="true"/>
+  </include>
+
+  <group if="$(arg gui)">
+    <node name="gazebo_gui" pkg="gazebo_ros" type="gzclient" respawn="false" output="screen"
+          args="--verbose --gui-client-plugin $(arg gui_plugin)"/>
+  </group>
+</launch>

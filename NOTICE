@@ -1,0 +1,77 @@
+SeaLaunchSim — 面向海面发射的折叠无人机发射过程智能控制及精细化仿真平台
+================================================================================
+
+SeaLaunchSim is a renamed and project-adapted derivative of **NezhaSim**
+(https://github.com/panzerjagerWang/NezhaSim-An-All-Domain-Simulator), an
+open-source ROS/Gazebo all-domain simulator originally developed at Shanghai
+Jiao Tong University.
+
+Upstream attribution
+--------------------
+- Original project: NezhaSim — Bridging Air, Land and Ocean Through ROS
+- Original repository: https://github.com/panzerjagerWang/NezhaSim-An-All-Domain-Simulator
+- Original publication:
+  Jiaqing Wang, Ruixuan Hu, Yulin Bai, Dongping Wang, Hexiong Zhou, Zheng Zeng,
+  "NezhaSim: Bridging Air, Land and Ocean Through ROS",
+  IEEE Transactions on Automation Science and Engineering, 2026,
+  DOI: 10.1109/TASE.2026.3755737.
+- Original copyright and license: BSD 3-Clause, Copyright (c) 2026,
+  Shanghai Jiao Tong University. The original `LICENSE` text is retained
+  unchanged in this repository (root and `src/sealaunch_sim/`).
+
+Project adaptation
+------------------
+This repository is maintained for the project
+“面向海面发射的折叠无人机发射过程智能控制及精细化模拟方法研究”
+(National Key Laboratory of Unmanned Aerial Vehicle Technology /
+无人飞行器技术全国重点实验室).
+
+Project attribution
+-------------------
+- Developing organizations:
+  - 无人飞行器技术全国重点实验室
+    (National Key Laboratory of Unmanned Aerial Vehicle Technology)
+  - 南京欧帕提亚信息科技有限公司
+- Developers: 昌敏、江召兵、蔡金延、王亮
+- Platform attribution: 基于上海交通大学海洋学院NezhaSim开源平台开发
+- Upstream: NezhaSim (https://github.com/panzerjagerWang/NezhaSim-An-All-Domain-Simulator),
+  Shanghai Jiao Tong University, School of Oceanography, BSD 3-Clause.
+
+The adaptation includes:
+- renaming the simulator, packages, robot models, ROS namespaces, plugins,
+  scripts, launch files, worlds and documentation from the original project
+  branding to SeaLaunchSim;
+- replacing lab-specific marks and textures with National Key Laboratory of
+  Unmanned Aerial Vehicle Technology / SeaLaunchSim branding;
+- adding GUI launch and verification material (`GUI_Demo_Results/`,
+  `GUI_DEMO_CN.md`, `INSTALL_VERIFICATION_CN.md`) for the lake and
+  wave-field cross-medium takeoff cases;
+- removing superseded upstream website figures and “NezhaSim2” placeholders
+  that are not part of this ROS 1 / Gazebo 11 implementation.
+
+Renaming is documented in `REBRANDING.md`. The BSD 3-Clause license applies to
+this derivative as well; the original copyright notice and license conditions
+remain in force.
+
+Contact / affiliation
+---------------------
+无人飞行器技术全国重点实验室
+National Key Laboratory of Unmanned Aerial Vehicle Technology
+南京欧帕提亚信息科技有限公司
+
+Developers: 昌敏、江召兵、蔡金延、王亮
+Platform attribution: 基于上海交通大学海洋学院NezhaSim开源平台开发
+
+Original author contact (for upstream code attribution):
+Jiaqing “Lance” Wang <jiaqing.wang@sjtu.edu.cn>
+
+Third-party media credits (2026-12-18)
+-------------------------------------
+- Milky Way panorama texture used by the custom `sealaunch_sky` dome
+  (ocean_milky scene) is derived from:
+  ESO / S. Brunier — "The Milky Way panorama", https://www.eso.org/public/images/eso0932a/
+  Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+  The source image was downscaled and rotated/re-tonemapped by
+  GUI_Demo_Results/scripts/make_milkyway.py; the original is not redistributed.
+  Attribution: "Milky Way panorama © ESO/S. Brunier, CC BY 4.0".

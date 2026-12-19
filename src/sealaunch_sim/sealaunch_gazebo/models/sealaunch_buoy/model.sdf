@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<sdf version="1.5">
+  <model name="sealaunch_buoy">
+    <static>false</static>
+    <pose>0 0 -0.6667 0 0 0</pose>
+
+    <link name="buoy_link">
+      <pose>0 0 0 0 0 0</pose>
+      <!-- Link origin is at the bottom centre of the cylinder. -->
+      <inertial>
+        <pose>0 0 0.30 0 0 0</pose>
+        <mass>85.87</mass>
+        <inertia>
+          <ixx>8.015</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>8.015</iyy>
+          <iyz>0</iyz>
+          <izz>1.717</izz>
+        </inertia>
+      </inertial>
+
+      <collision name="buoy_collision">
+        <pose>0 0 0.50 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.20</radius>
+            <length>1.0</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.4</mu>
+              <mu2>0.4</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>1e5</kp>
+              <kd>10</kd>
+              <max_vel>0.01</max_vel>
+              <min_depth>0.001</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+
+      <visual name="buoy_body">
+        <pose>0 0 0.46 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.20</radius>
+            <length>0.92</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.85 0.30 0.05 1</ambient>
+          <diffuse>0.98 0.42 0.06 1</diffuse>
+          <emissive>0.16 0.06 0.01 1</emissive>
+          <specular>0.25 0.25 0.25 1</specular>
+        </material>
+      </visual>
+      <visual name="buoy_band">
+        <pose>0 0 0.62 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.203</radius>
+            <length>0.12</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.92 0.92 0.90 1</ambient>
+          <diffuse>0.98 0.98 0.96 1</diffuse>
+          <emissive>0.22 0.22 0.21 1</emissive>
+          <specular>0.2 0.2 0.2 1</specular>
+        </material>
+      </visual>
+      <visual name="buoy_cap">
+        <pose>0 0 0.93 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.205</radius>
+            <length>0.05</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.10 0.20 1</ambient>
+          <diffuse>0.07 0.14 0.28 1</diffuse>
+          <emissive>0.03 0.05 0.10 1</emissive>
+          <specular>0.3 0.3 0.3 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <plugin name="sealaunch_buoy_hydro" filename="libsealaunch_buoy_hydro_plugin.so">
+      <link_name>buoy_link</link_name>
+      <radius>0.20</radius>
+      <length>1.0</length>
+      <rho>1025.0</rho>
+      <drag_coefficient>0.9</drag_coefficient>
+      <added_mass_ratio>0.5</added_mass_ratio>
+      <linear_damping>25.0</linear_damping>
+      <angular_damping>6.0</angular_damping>
+      <strip_count>8</strip_count>
+    </plugin>
+  </model>
+</sdf>

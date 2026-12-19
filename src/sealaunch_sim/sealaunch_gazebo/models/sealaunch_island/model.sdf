@@ -1,0 +1,60 @@
+<?xml version="1.0" ?>
+<!-- SeaLaunchSim ocean landmark: low-poly rocky islet built from SDF primitives. -->
+<sdf version="1.6">
+  <model name="sealaunch_island">
+    <static>true</static>
+    <link name="island_link">
+      <pose>0 0 0 0 0 0</pose>
+      <visual name="rock_base">
+        <cast_shadows>false</cast_shadows>
+        <pose>0 0 0.55 0 0 0</pose>
+        <geometry><cylinder><radius>5.6</radius><length>1.5</length></cylinder></geometry>
+        <material>
+          <ambient>0.16 0.13 0.10 1</ambient>
+          <diffuse>0.30 0.25 0.19 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+      <visual name="cliff_east">
+        <cast_shadows>false</cast_shadows>
+        <pose>1.8 0.2 1.9 0 0 0</pose>
+        <geometry><sphere><radius>3.3</radius></sphere></geometry>
+        <material>
+          <ambient>0.13 0.14 0.10 1</ambient>
+          <diffuse>0.25 0.26 0.18 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="hill_west">
+        <cast_shadows>false</cast_shadows>
+        <pose>-1.6 0.9 1.7 0 0 0</pose>
+        <geometry><sphere><radius>2.9</radius></sphere></geometry>
+        <material>
+          <ambient>0.09 0.14 0.08 1</ambient>
+          <diffuse>0.17 0.27 0.14 1</diffuse>
+          <specular>0.03 0.05 0.03 1</specular>
+        </material>
+      </visual>
+      <visual name="vegetation_cap">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.1 0.2 3.6 0 0 0</pose>
+        <geometry><sphere><radius>2.2</radius></sphere></geometry>
+        <material>
+          <ambient>0.07 0.13 0.07 1</ambient>
+          <diffuse>0.13 0.26 0.12 1</diffuse>
+          <specular>0.02 0.04 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="shore_rock">
+        <cast_shadows>false</cast_shadows>
+        <pose>3.8 -1.8 0.7 0 0 0</pose>
+        <geometry><sphere><radius>2.1</radius></sphere></geometry>
+        <material>
+          <ambient>0.16 0.13 0.10 1</ambient>
+          <diffuse>0.29 0.24 0.18 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,69 @@
+vars: { d2-config: { layout-engine: tala } }
+classes: {
+  layer: { style: { fill: "#F5FAFF"; stroke: "#2E86AB"; stroke-width: 2; border-radius: 14; font-size: 26; font-color: "#1F4E79"; shadow: true } }
+  chip:  { style: { fill: "#FFFFFF"; stroke: "#2E75B6"; stroke-width: 1; border-radius: 8; font-size: 21; font-color: "#333333"; shadow: true } }
+  hi:    { style: { fill: "#E2F0D9"; stroke: "#548235"; stroke-width: 1; border-radius: 8; font-size: 21; font-color: "#333333"; shadow: true } }
+}
+
+应用验证层: {
+  label: "应用与验证层"
+  class: layer
+  grid-columns: 4
+  grid-gap: 24
+  a1: "Gazebo GUI 界面" { class: chip }
+  a2: "起飞遥测与曲线" { class: hi }
+  a3: "组图 / GIF / MP4" { class: hi }
+  a4: "安装与回归验证" { class: chip }
+}
+
+接口任务层: {
+  label: "接口与任务层（ROS 1）"
+  class: layer
+  grid-columns: 5
+  grid-gap: 22
+  b1: "位置/姿态控制" { class: chip }
+  b2: "PSC 相位切换" { class: chip }
+  b3: "LEAP 接口" { class: chip }
+  b4: "PX4 / MAVLink HIL" { class: chip }
+  b5: "topic / service" { class: chip }
+}
+
+物理仿真层: {
+  label: "物理仿真层（Gazebo 11 插件）"
+  class: layer
+  grid-columns: 5
+  grid-gap: 22
+  c1: "统一流体动力" { class: chip }
+  c2: "浮力与浸没比" { class: hi }
+  c3: "Gerstner 波浪场" { class: hi }
+  c4: "跨介质阻力/电机" { class: chip }
+  c5: "水下与轮式模型" { class: chip }
+}
+
+模型场景层: {
+  label: "模型与场景层"
+  class: layer
+  grid-columns: 5
+  grid-gap: 22
+  d1: "Xacro / URDF" { class: chip }
+  d2: "DAE / STL 网格" { class: chip }
+  d3: "Mini / F / Husky" { class: chip }
+  d4: "湖面 / 波浪世界" { class: chip }
+  d5: "海洋 / HIL 世界" { class: chip }
+}
+
+支撑层: {
+  label: "运行支撑层"
+  class: layer
+  grid-columns: 4
+  grid-gap: 24
+  e1: "ROS Noetic" { class: chip }
+  e2: "WSL2 + WSLg" { class: chip }
+  e3: "catkin_tools" { class: chip }
+  e4: "third_party 依赖" { class: chip }
+}
+
+应用验证层 -> 接口任务层: "launch / 脚本 / 遥测" { style: { font-size: 18; stroke: "#2E75B6"; stroke-width: 2; font-color: "#555555" } }
+接口任务层 -> 物理仿真层: "命令 / 服务调用" { style: { font-size: 18; stroke: "#2E75B6"; stroke-width: 2; font-color: "#555555" } }
+物理仿真层 -> 模型场景层: "插件加载与力计算" { style: { font-size: 18; stroke: "#2E86AB"; stroke-width: 2; font-color: "#555555" } }
+模型场景层 -> 支撑层: "运行于" { style: { font-size: 18; stroke: "#595959"; stroke-width: 2; font-color: "#555555" } }

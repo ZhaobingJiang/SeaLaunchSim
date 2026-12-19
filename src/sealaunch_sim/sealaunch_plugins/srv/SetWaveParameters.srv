@@ -1,0 +1,19 @@
+#
+# Original author: Jiaqing "Lance" Wang <jiaqing.wang@sjtu.edu.cn>
+# National Key Laboratory of Unmanned Aerial Vehicle Technology
+#
+# Request
+float64 number
+float64 amplitude
+float64 period
+float64 direction_x
+float64 direction_y
+float64 scale
+float64 angle
+float64 steepness
+---
+# Response
+bool success
+string message
+
+

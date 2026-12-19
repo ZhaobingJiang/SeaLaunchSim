@@ -1,0 +1,373 @@
+<?xml version="1.0"?>
+<!-- SeaLaunchSim waterline marker: thin luminous cyan ring lying on the mean sea surface (world z=0).
+     Built from 24 thin box segments (no collision, static, cast_shadows=false) so it needs no mesh asset.
+     Radius 0.48 m leaves ~0.28 m clearance around the r=0.20 m buoy (which drifts < 0.3 m from the origin). -->
+<sdf version="1.5">
+  <model name="sealaunch_waterline_ring">
+    <static>true</static>
+    <pose>0 0 0 0 0 0</pose>
+    <link name="ring_link">
+      <pose>0 0 0 0 0 0</pose>
+      <visual name="ring_seg_00">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.48000 0.00000 0 0 0 1.570796</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_01">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.46364 0.12423 0 0 0 1.832596</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_02">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.41569 0.24000 0 0 0 2.094395</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_03">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.33941 0.33941 0 0 0 2.356194</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_04">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.24000 0.41569 0 0 0 2.617994</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_05">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.12423 0.46364 0 0 0 2.879793</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_06">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.00000 0.48000 0 0 0 3.141593</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_07">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.12423 0.46364 0 0 0 -2.879793</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_08">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.24000 0.41569 0 0 0 -2.617994</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_09">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.33941 0.33941 0 0 0 -2.356194</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_10">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.41569 0.24000 0 0 0 -2.094395</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_11">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.46364 0.12423 0 0 0 -1.832596</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_12">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.48000 0.00000 0 0 0 -1.570796</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_13">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.46364 -0.12423 0 0 0 -1.308997</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_14">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.41569 -0.24000 0 0 0 -1.047198</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_15">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.33941 -0.33941 0 0 0 -0.785398</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_16">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.24000 -0.41569 0 0 0 -0.523599</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_17">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.12423 -0.46364 0 0 0 -0.261799</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_18">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.00000 -0.48000 0 0 0 0.000000</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_19">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.12423 -0.46364 0 0 0 0.261799</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_20">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.24000 -0.41569 0 0 0 0.523599</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_21">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.33941 -0.33941 0 0 0 0.785398</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_22">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.41569 -0.24000 0 0 0 1.047198</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+      <visual name="ring_seg_23">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.46364 -0.12423 0 0 0 1.308997</pose>
+        <geometry>
+          <box>
+            <size>0.128 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.30 0.45 1</ambient>
+          <diffuse>0.04 0.52 0.78 1</diffuse>
+          <specular>0.25 0.55 0.70 1</specular>
+          <emissive>0.03 0.42 0.66 1</emissive>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

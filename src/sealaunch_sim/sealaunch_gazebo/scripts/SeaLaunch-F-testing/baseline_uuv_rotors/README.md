@@ -1,0 +1,57 @@
+# Scenario-C Baseline — SeaLaunch-F (UUV_simulator + RotorS, no NSE / no TR)
+
+Comparison **baseline for Test Scenario C** (SeaLaunch-F HAUV, water-to-air transition
+**trajectory tracking**). It flies the same water-to-air waypoint path as the
+original `flight_controllerv3.py`, under the same wave field, but on the
+`sealaunch_f_bl` robot driven by the **upstream simulator cores** — and deliberately
+**without SeaLaunchSim's Near-Surface-Effect (NSE) rotor model and without the
+Transmedium-Resistance (TR) drag model**.
+
+| Aspect    | SeaLaunchSim SeaLaunch-F (the paper's method)             | This baseline                                   |
+|-----------|--------------------------------------------|-------------------------------------------------|
+| Hydro     | rewritten hydro + PSC + **TR** drag        | **genuine UUV_simulator** (Fossen), no PSC, **no TR** |
+| Rotors    | RotorS + **NSE** k_T/k_Q gains             | **genuine RotorS** motor model, **no NSE**      |
+| Tracking  | lee controller flies `/command/trajectory` | identical — lee controller flies for real       |
+| Waves     | `sealaunch_ocean_waves`                         | `sealaunch_ocean_waves` (identical)                 |
+
+Same waypoints, world and controller ⇒ any tracking/force difference isolates
+what NSE + TR + PSC contribute to the transition.
+
+## Output (matches the original Scenario-C recorder `data_recorder.py`)
+- `position_x.txt`, `position_y.txt`, `position_z.txt`,
+  `velocity_x.txt`, `velocity_y.txt`, `velocity_z.txt`
+  — one `[v0,...,v99],` line **appended per epoch** (100 time-uniform samples of
+  `/sealaunch_f_bl/ground_truth/odometry`), exactly the original format.
+- `baseline_f_run_<epoch>_<ts>.bag` — replay rosbag per epoch: UUV hydro wrenches
+  (`/debug/forces/sealaunch_f_bl/base_link/{restoring,damping,added_mass,added_coriolis}`),
+  `is_submerged`, the 4 RotorS rotor speeds, `command/{trajectory,motor_speed}`,
+  ground-truth odometry, `/tf`. (The decoupled hydro/rotor forces live here.)
+- `waypoints.csv` — the water-to-air path (copied from the original; +0.5 m z
+  offset applied in the trajectory, as the original does).
+
+## What was added to the repo
+- `sealaunch_description/sealaunch_f_bl/` — copy of `sealaunch_f` with the hydro stack swapped
+  to the **genuine UUV_simulator** plugin (`plugins.xacro`: macro
+  `uuv_baseline_hydro_model`, sealaunch_f Fossen coefficients in uuv sign convention,
+  no surface plugin / no Phase Switch Console / no TR) and the rotor plugin swapped
+  to the **genuine RotorS** `librotors_gazebo_motor_model.so`
+  (`UAV/UAV_plugin_baseline.xacro`, no NSE k_T/k_Q tags).
+  (Note: `UUV/UUV.xacro` namespace property was retargeted to `sealaunch_f_bl`.)
+- `sealaunch_gazebo/launch/sealaunch_f_baseline.launch` — same world/waves, spawns
+  `sealaunch_f_bl`, **keeps** the lee controller (real flight).
+
+## Reproduce
+```bash
+# terminal 1
+source devel/setup.bash
+roslaunch sealaunch_gazebo sealaunch_f_baseline.launch gui:=false paused:=false
+
+# terminal 2
+source devel/setup.bash
+rosrun sealaunch_gazebo baseline_f_recorder.py 10     # or: python3 baseline_f_recorder.py 10
+```
+
+## Fig. 11
+
+The runs of Fig. 11 use one script for both arms, described in
+`experiments/scenario_c/README.md`. This folder keeps the recorder of the baseline robot.

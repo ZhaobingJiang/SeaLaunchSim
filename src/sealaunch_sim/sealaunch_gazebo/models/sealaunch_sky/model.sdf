@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<!-- SeaLaunchSim Milky Way sky dome.
+     A large inward-facing sphere textured with the ESO/S. Brunier 360-degree
+     panorama (CC BY 4.0, see docs/CREDITS.md). The HUD plugin disables SkyX in
+     the ocean_milky preset so only this dome paints the night sky. -->
+<sdf version="1.6">
+  <model name="sealaunch_sky_dome">
+    <static>true</static>
+    <link name="sky_link">
+      <pose>0 0 0 0 0 0</pose>
+      <visual name="milkyway_visual">
+        <cast_shadows>false</cast_shadows>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>450</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://sealaunch_sky/materials/scripts/sealaunch_sky.material</uri>
+            <name>SeaLaunch/MilkyWay</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

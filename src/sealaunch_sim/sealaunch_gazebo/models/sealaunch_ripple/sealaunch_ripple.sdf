@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<!--
+  Original author: Jiaqing "Lance" Wang <jiaqing.wang@sjtu.edu.cn>
+  National Key Laboratory of Unmanned Aerial Vehicle Technology
+-->
+<sdf version="1.6">
+  <model name="sealaunch_ripple">
+    <static>true</static>
+    <pose>0 0 0 0 0 0</pose>
+    <link name="ripple_link">
+        <gravity>false</gravity>
+    	<self_collide>false</self_collide>       
+	<allow_auto_disable>true</allow_auto_disable>
+      <visual name="ripple_visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>1 1</size>
+          </plane>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://sealaunch_ripple/materials/scripts</uri>
+            <uri>model://sealaunch_ripple/materials/textures</uri>
+            <name>sealaunch/sealaunch_ripple</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
+
+

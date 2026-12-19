@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>架构 — SeaLaunchSim</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.gif" alt="SeaLaunchSim"/>
+      <span>SeaLaunchSim<small>面向海面发射的折叠无人机发射过程智能控制及精细化仿真平台</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="architecture.html">架构</a>
+      <a href="robots.html">机器人</a>
+      <a href="tutorials.html">教程</a>
+      <a href="installation.html">安装</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="container">
+    <h1>系统架构</h1>
+    <p>ROS 1 Noetic + Gazebo 11 的跨介质全流程仿真栈：模型层、物理插件层、场景与任务层、接口与验证层。</p>
+  </div>
+</div>
+
+<main class="content">
+  <div class="container">
+    <h2>总体分层</h2>
+    <p>SeaLaunchSim 采用“ROS 模型/场景描述 + Gazebo C++ 物理插件 + Python/ROS 任务脚本”的分层结构。机器人模型由 Xacro 生成 URDF 并加载 Gazebo 插件；场景 world 定义海/湖面、波浪场与传感器；任务脚本通过 ROS topic/service 完成起飞、相位切换、力查询与遥测记录。</p>
+    <figure class="shot" style="margin:16px 0 22px;">
+      <img src="assets/img/architecture.png" alt="SeaLaunchSim 架构图"/>
+      <figcaption><b>图 1</b> SeaLaunchSim 分层架构：模型与场景 → 物理插件 → 任务/接口 → 验证与可视化。</figcaption>
+    </figure>
+
+    <h2>核心软件包</h2>
+    <table>
+      <thead><tr><th>包</th><th>职责</th><th>关键内容</th></tr></thead>
+      <tbody>
+        <tr><td><code>sealaunch_description</code></td><td>模型描述</td><td>Xacro/URDF、DAE/STL 网格、贴图、控制器参数、UAV/UUV 共享宏</td></tr>
+        <tr><td><code>sealaunch_gazebo</code></td><td>场景与任务</td><td>17 个 world（湖面/波浪/海洋/水下/HIL）、launch、模型、启动画面、控制脚本</td></tr>
+        <tr><td><code>sealaunch_plugins</code></td><td>物理与接口</td><td>统一流体动力、浮力、波浪场、跨介质阻力、相位切换、电机、MAVLink、力/相位 service</td></tr>
+      </tbody>
+    </table>
+
+    <h2>物理插件层</h2>
+    <table>
+      <thead><tr><th>插件/源文件</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>sealaunch_unified_plugin</code></td><td>统一跨介质流体动力：浮力、浸没比、阻尼/附加质量、波浪力与近水面效应</td></tr>
+        <tr><td><code>sealaunch_surfacePlugin</code> / <code>nasv_physics</code></td><td>水动力表面力与跨介质阻力模型</td></tr>
+        <tr><td><code>sealaunch_phaseSwitchPlugin</code></td><td>水面 / 出水 / 空中相位切换与状态查询</td></tr>
+        <tr><td><code>nasv_wavefieldModelPlugin</code> / <code>sealaunch_waveProbePlugin</code> / <code>sealaunch_getWavefield</code></td><td>Gerstner 波浪场、波面高度与波浪力探针</td></tr>
+        <tr><td><code>sealaunch_transmediaDragPlugin</code></td><td>跨介质阻力与近水面效应</td></tr>
+        <tr><td><code>sealaunch_motorModel</code></td><td>电机/螺旋桨推力模型（含跨介质修正）</td></tr>
+        <tr><td><code>sealaunch_underwaterHydrodynamicsPlugin</code> / <code>nuuv_buoyantObject</code></td><td>水下浮力体与 ROV 水动力</td></tr>
+        <tr><td><code>sealaunch_robotStatePlugin</code> / <code>sealaunch_stepTimerPlugin</code></td><td>机器人状态与步长计时</td></tr>
+        <tr><td><code>sealaunch_mavlink_interface</code> / <code>sealaunch_terrainDetectorPlugin</code> / <code>sealaunch_wheelEfficiency</code></td><td>PX4 HIL 桥接、地形检测、轮式效率</td></tr>
+      </tbody>
+    </table>
+
+    <h2>场景层</h2>
+    <p>世界文件位于 <code>sealaunch_gazebo/worlds/</code>，常用场景：</p>
+    <ul>
+      <li><code>sealaunch_lake_view.world</code> / <code>sealaunch_lake.world</code>：静水湖面 + 湖底地形 + 波浪模型，适合漂浮/出水/悬停；</li>
+      <li><code>sealaunch_lake_waves_view.world</code> / <code>sealaunch_lake_waves.world</code>：显式 Gerstner 波浪场，适合波浪环境发射；</li>
+      <li><code>sealaunch_ocean.world</code> / <code>sealaunch_hitl_ocean.world</code>：海洋与 HIL 场景；</li>
+      <li><code>sealaunch_empty*.world</code>、<code>sealaunch_husky_demo.world</code>、<code>sealaunch_herkules_ship_wreck.world</code> 等：空场景、三域平台与水下残骸场景。</li>
+    </ul>
+
+    <h2>数据流与接口</h2>
+    <p>以 SeaLaunch-Mini 为例，一次起飞验证的数据流为：</p>
+    <pre><code>command/pose (PoseStamped, 20 Hz)
+        └─ Lee 位置控制器 → 电机模型 → Gazebo 物理（统一流体动力/波浪/相位）
+                ├─ ground_truth/pose（位姿）
+                ├─ odometry_sensor1/odometry（里程计）
+                ├─ transmedia/phase（相位事件）
+                ├─ transmedia/get_phase_sample（相位/浸没比/波面）
+                └─ get_hydrodynamics_forces（浮力/波浪力/阻尼/附加质量）</code></pre>
+    <p>任务脚本（如 <code>GUI_Demo_Results/scripts/run_demo.py</code>）记录 10 s 遥测到 CSV，用于曲线绘制与指标统计。</p>
+
+    <h2>发射过程状态机</h2>
+    <p>SeaLaunch-Mini 的跨介质过程分为三个相位：</p>
+    <table>
+      <thead><tr><th>相位</th><th>判据</th><th>物理特征</th></tr></thead>
+      <tbody>
+        <tr><td><code>SURFACE</code></td><td>机体大部分浸没，水位高于机体基准</td><td>浮力接近重力，浸没比高，水面漂浮</td></tr>
+        <tr><td><code>WATER_EXIT</code></td><td>机体开始越过水面，浸没比快速下降</td><td>浮力/波浪力随浸没比衰减，跨越气液界面</td></tr>
+        <tr><td><code>ABOVE</code></td><td>机体完全脱离水面</td><td>浮力/波浪力归零，进入空中爬升/悬停</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">相位判据与力查询接口在 <code>sealaunch_plugins</code> 的 <code>GetPhaseSample.srv</code>、<code>HydrodynamicsForces.srv</code> 中定义，可由自定义控制器或评估脚本调用。</div>
+
+    <h2>与建议书任务的对应</h2>
+    <div class="grid cols-2">
+      <div class="card">
+        <span class="tag">课题 1 / 2</span>
+        <h3>跨介质动力学与精细化建模</h3>
+        <p>统一浮力/波浪力/阻力/电机模型与相位切换，为海面发射折叠无人机的“漂浮—出水—爬升”耦合动力学提供可复现实验床。</p>
+      </div>
+      <div class="card">
+        <span class="tag">课题 3 / 4</span>
+        <h3>发射控制与硬件在环</h3>
+        <p>PSC 相位切换、LEAP 接口、PX4/MAVLink HIL 与发射流程脚本，支撑发射时序优化、控制律验证与“一键式”流程闭环。</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div>© 2026 无人飞行器技术全国重点实验室 &amp; 南京欧帕提亚信息科技有限公司 · SeaLaunchSim</div>
+    <div>开发单位：无人飞行器技术全国重点实验室 &amp; 南京欧帕提亚信息科技有限公司 &nbsp;·&nbsp; 开发者：昌敏、江召兵、蔡金延、王亮</div>
+    <div>基于上海交通大学海洋学院NezhaSim开源平台开发（BSD-3-Clause） · <a href="https://github.com/panzerjagerWang/NezhaSim-An-All-Domain-Simulator">上游仓库</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

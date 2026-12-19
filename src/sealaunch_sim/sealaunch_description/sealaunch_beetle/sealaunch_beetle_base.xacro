@@ -1,0 +1,15 @@
+<!--
+  Original author: Jiaqing "Lance" Wang <jiaqing.wang@sjtu.edu.cn>
+  National Key Laboratory of Unmanned Aerial Vehicle Technology
+-->
+
+<robot name="iris" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:include filename="$(find sealaunch_description)/$(arg namespace)/UAV/$(arg namespace)_UAV.xacro" />
+  <xacro:include filename="$(find sealaunch_description)/$(arg namespace)/$(arg namespace)_plugins.xacro" />
+  <xacro:include filename="$(find sealaunch_description)/$(arg namespace)/UUV/$(arg namespace)_UUV.xacro" />
+  <!-- Instantiate iris "mechanics" -->
+
+
+
+</robot>
+

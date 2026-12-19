@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>机器人 — SeaLaunchSim</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.gif" alt="SeaLaunchSim"/>
+      <span>SeaLaunchSim<small>面向海面发射的折叠无人机发射过程智能控制及精细化仿真平台</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="architecture.html">架构</a>
+      <a href="robots.html">机器人</a>
+      <a href="tutorials.html">教程</a>
+      <a href="installation.html">安装</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="container">
+    <h1>跨介质机器人家族</h1>
+    <p>面向海面发射、跨介质航行与多域协同的参考平台。所有模型位于 <code>sealaunch_description</code>，启动文件位于 <code>sealaunch_gazebo/launch/</code>。</p>
+  </div>
+</div>
+
+<main class="content">
+  <div class="container">
+    <div class="grid cols-2">
+      <div class="card">
+        <span class="tag">主参考模型</span>
+        <h3>SeaLaunch-Mini</h3>
+        <p>跨介质四旋翼，面向“海面漂浮—跨介质出水—空中悬停”全流程验证。具备浮力/浸没比、波浪力、跨介质螺旋桨推力、近水面效应与相位切换。</p>
+        <ul>
+          <li>尺寸约 0.55 × 0.55 × 0.15 m，质量约 2.5 kg；</li>
+          <li>支持水面待机、垂直出水与悬停控制；</li>
+          <li>GUI 案例：<code>sealaunch_mini_lake.launch</code>、<code>sealaunch_mini_wavetakeoff.launch</code>。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">固定翼/复合构型</span>
+        <h3>SeaLaunch-F</h3>
+        <p>跨介质固定翼/复合构型，面向滑跑/弹射/海面发射与巡航段，支持 PX4/MAVLink 与 HIL 接口。</p>
+        <ul>
+          <li>启动：<code>sealaunch_f.launch</code>、<code>sealaunch_f_baseline.launch</code>；</li>
+          <li>HIL：<code>sealaunch_f_hitl.launch</code>（需 X-Plane / PX4 环境）；</li>
+          <li>支持定高/姿态/位置控制与起飞脚本。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">陆—空—水下三域</span>
+        <h3>SeaLaunch-Husky</h3>
+        <p>以 Clearpath Husky 为地面平台，结合 UAV 与 UUV 的水下/空中载荷，用于多域协同与两栖任务验证。</p>
+        <ul>
+          <li>启动：<code>sealaunch_husky.launch</code>、<code>sealaunch_husky_UGV_UAV_UUV.launch</code>；</li>
+          <li>子场景：<code>sealaunch_husky_pure_UGV.launch</code>、<code>sealaunch_husky_UGV_UAV.launch</code>；</li>
+          <li>Playpen 世界与生成脚本位于 <code>sealaunch_gazebo/scripts/</code>。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">水下与实验构型</span>
+        <h3>SeaLaunch-UUV / Beetle / Rocket</h3>
+        <ul>
+          <li><b>SeaLaunch-UUV</b>：REXROV 等水下航行体，支持浮力/水动力与相机场景；</li>
+          <li><b>SeaLaunch-Beetle</b>：小型跨介质实验平台，用于近水面效应与阻力参数辨识；</li>
+          <li><b>SeaLaunch-Rocket</b>：火箭式跨介质体，用于高速入水/出水与发射动力学研究。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>选择与启动</h2>
+    <table>
+      <thead><tr><th>场景</th><th>启动命令（示例）</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>湖面漂浮/起飞</td><td><code>roslaunch sealaunch_gazebo sealaunch_mini_lake.launch gui:=true</code></td><td>静水湖面；可加 <code>paused:=false</code> 直接运行</td></tr>
+        <tr><td>波浪环境起飞</td><td><code>roslaunch sealaunch_gazebo sealaunch_mini_wavetakeoff.launch gui:=true</code></td><td>Gerstner 波浪场 + 波浪力探针</td></tr>
+        <tr><td>相位切换与发射流程</td><td><code>roslaunch sealaunch_gazebo sealaunch_mini_psc_trial.launch</code></td><td>PSC 试验与发射时序验证</td></tr>
+        <tr><td>固定翼</td><td><code>roslaunch sealaunch_gazebo sealaunch_f.launch</code></td><td>SeaLaunch-F 基础场景</td></tr>
+        <tr><td>三域平台</td><td><code>roslaunch sealaunch_gazebo sealaunch_husky.launch</code></td><td>Husky + UAV/UUV</td></tr>
+        <tr><td>水下航行体</td><td><code>roslaunch sealaunch_gazebo sealaunch_rexrov_sim.launch</code></td><td>REXROV 仿真</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">各模型的传感器、质量、惯量与控制器参数可在 <code>sealaunch_description/&lt;model&gt;/</code> 下直接修改；Xacro 参数与 launch 参数可覆盖默认值。</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div>© 2026 无人飞行器技术全国重点实验室 &amp; 南京欧帕提亚信息科技有限公司 · SeaLaunchSim</div>
+    <div>开发单位：无人飞行器技术全国重点实验室 &amp; 南京欧帕提亚信息科技有限公司 &nbsp;·&nbsp; 开发者：昌敏、江召兵、蔡金延、王亮</div>
+    <div>基于上海交通大学海洋学院NezhaSim开源平台开发（BSD-3-Clause） · <a href="https://github.com/panzerjagerWang/NezhaSim-An-All-Domain-Simulator">上游仓库</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

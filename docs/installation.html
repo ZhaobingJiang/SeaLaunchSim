@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>安装 — SeaLaunchSim</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.gif" alt="SeaLaunchSim"/>
+      <span>SeaLaunchSim<small>面向海面发射的折叠无人机发射过程智能控制及精细化仿真平台</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="architecture.html">架构</a>
+      <a href="robots.html">机器人</a>
+      <a href="tutorials.html">教程</a>
+      <a href="installation.html">安装</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="container">
+    <h1>安装与构建</h1>
+    <p>支持 Ubuntu 20.04 + ROS Noetic + Gazebo 11 原生环境，以及 Windows 11 + WSL2（WSLg）环境。本仓库已在 WSL2 中完成全量编译与 GUI 案例验证。</p>
+  </div>
+</div>
+
+<main class="content">
+  <div class="container">
+    <h2>1. 系统要求</h2>
+    <table>
+      <thead><tr><th>项目</th><th>要求</th></tr></thead>
+      <tbody>
+        <tr><td>操作系统</td><td>Ubuntu 20.04（推荐原生或 WSL2）；WSL2 需启用 WSLg 以显示 Gazebo GUI</td></tr>
+        <tr><td>ROS</td><td>ROS 1 Noetic（含 <code>ros-noetic-gazebo-ros-pkgs</code>、<code>ros-noetic-gazebo-ros-control</code>）</td></tr>
+        <tr><td>仿真器</td><td>Gazebo 11（Ubuntu 20.04 默认版本）</td></tr>
+        <tr><td>构建工具</td><td><code>catkin_tools</code>、CMake ≥ 3.10、g++（C++14/17）</td></tr>
+        <tr><td>Python</td><td>Python 3.8（ROS Noetic 自带），<code>numpy</code>、<code>matplotlib</code>、<code>Pillow</code>（用于案例脚本）</td></tr>
+        <tr><td>显示</td><td>X11 桌面或 WSLg；无显示时可无头运行</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. 安装 ROS Noetic</h2>
+    <pre><code># Ubuntu 20.04 官方源
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu focal main" > /etc/apt/sources.list.d/ros-latest.list'
+sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+sudo apt update
+sudo apt install -y ros-noetic-desktop-full python3-catkin-tools \
+    ros-noetic-gazebo-ros-pkgs ros-noetic-gazebo-ros-control \
+    ros-noetic-mavros ros-noetic-mavros-extras ros-noetic-geographic-msgs \
+    python3-numpy python3-matplotlib python3-pil python3-pil.imagetk \
+    python3-wxgtk4.0 python3-pip
+
+# 初始化 rosdep
+sudo rosdep init
+rosdep update --include-eol-distros
+echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
+source /opt/ros/noetic/setup.bash</code></pre>
+    <div class="callout">国内网络可将 <code>packages.ros.org</code> 替换为清华镜像 <code>https://mirrors.tuna.tsinghua.edu.cn/ros/ubuntu</code>，并设置 <code>ROSDISTRO_INDEX_URL=https://mirrors.tuna.tsinghua.edu.cn/rosdistro/index-v4.yaml</code>。</div>
+
+    <h2>3. 获取代码并安装依赖</h2>
+    <pre><code># 将仓库放在 ~/sealaunch_ws/src 下（本仓库本身即 ROS 工作空间）
+cd ~/sealaunch_ws
+source /opt/ros/noetic/setup.bash
+rosdep install --from-paths src --ignore-src -r -y --rosdistro noetic --os=ubuntu:focal</code></pre>
+    <p>第三方依赖（<code>asv_wave_sim</code>、<code>rotors_simulator</code>、<code>mav_comm</code>、<code>uuv_simulator-noetic</code> 等）已随仓库内嵌或由 <code>*.repos</code> 固定版本管理，无需额外 <code>git clone</code>。</p>
+
+    <h2>4. 编译</h2>
+    <pre><code>cd ~/sealaunch_ws
+catkin init
+catkin config --extend /opt/ros/noetic
+catkin config --skiplist rotors_hil_interface mavlink_sitl_gazebo
+catkin build -j6</code></pre>
+    <p>全量约 56 个包，16 核机器约 20–25 分钟。完成后：</p>
+    <pre><code>source devel/setup.bash</code></pre>
+
+    <h2>5. 网格路径（如机体不可见请执行）</h2>
+    <p>为避免中文路径/UTF-8 路径导致的 DAE 网格加载失败，<code>sealaunch_mini</code> 的网格通过 <code>/root/sealaunch_meshes</code> 访问：</p>
+    <pre><code>sudo mkdir -p /root/sealaunch_meshes
+sudo cp -r src/sealaunch_sim/sealaunch_description/sealaunch_mini/meshes/* /root/sealaunch_meshes/</code></pre>
+
+    <h2>6. 验证安装</h2>
+    <pre><code># 无头启动（后台）
+roslaunch sealaunch_gazebo sealaunch_mini_lake.launch gui:=false paused:=false &amp;
+sleep 20
+rostopic list | grep -E "sealaunch_mini|transmedia|hydrodynamics"
+rosservice list | grep -E "phase|hydrodynamics"
+rosservice call /sealaunch_mini/transmedia/get_phase_sample "{}"
+rosservice call /sealaunch_mini/get_hydrodynamics_forces "{}"</code></pre>
+    <p>正常时应看到 <code>SURFACE</code> 相位、浸没比约 0.96、浮力约 9.3 N。完整脚本与记录见 <code>INSTALL_VERIFICATION_CN.md</code> 与 <code>GUI_Demo_Results/</code>。</p>
+
+    <h2>7. 图形界面（WSL2 / WSLg）</h2>
+    <p>Windows 11 自带 WSLg，可在 WSL 中直接启动 Gazebo GUI。WSL2 中软件渲染更稳定：</p>
+    <pre><code>export DISPLAY=:0
+export LIBGL_ALWAYS_SOFTWARE=1
+export GALLIUM_DRIVER=llvmpipe
+roslaunch sealaunch_gazebo sealaunch_mini_lake.launch gui:=true paused:=false</code></pre>
+    <p>WSL 配置建议（<code>/etc/wsl.conf</code>）：</p>
+    <pre><code>[automount]
+enabled = true
+options = "metadata,umask=22,fmask=11"
+[interop]
+appendWindowsPath = false</code></pre>
+    <p>如使用 <code>python3-pil.imagetk</code> 缺失导致启动画面报错，安装：<code>sudo apt install -y python3-pil.imagetk</code>。</p>
+
+    <h2>8. 无头/远程调试</h2>
+    <p>无显示器的服务器上可设置 <code>gui:=false</code>，并配合 <code>xvfb-run</code> 运行需要 X11 的节点；遥测、PSC 与力查询接口均不依赖 GUI。</p>
+
+    <h2>9. 许可与署名</h2>
+    <p>SeaLaunchSim 基于上海交通大学海洋学院NezhaSim开源平台开发（BSD-3-Clause）。开发单位：无人飞行器技术全国重点实验室 &amp; 南京欧帕提亚信息科技有限公司；开发者：昌敏、江召兵、蔡金延、王亮。原始版权与许可声明保留在 <code>LICENSE</code> 与 <code>NOTICE</code> 中；更名对照与修改范围见 <code>REBRANDING.md</code>。</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div>© 2026 无人飞行器技术全国重点实验室 &amp; 南京欧帕提亚信息科技有限公司 · SeaLaunchSim</div>
+    <div>开发单位：无人飞行器技术全国重点实验室 &amp; 南京欧帕提亚信息科技有限公司 &nbsp;·&nbsp; 开发者：昌敏、江召兵、蔡金延、王亮</div>
+    <div>基于上海交通大学海洋学院NezhaSim开源平台开发（BSD-3-Clause） · <a href="https://github.com/panzerjagerWang/NezhaSim-An-All-Domain-Simulator">上游仓库</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

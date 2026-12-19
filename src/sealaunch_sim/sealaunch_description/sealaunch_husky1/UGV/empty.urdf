@@ -1,0 +1,10 @@
+<!--
+  Original author: Jiaqing "Lance" Wang <jiaqing.wang@sjtu.edu.cn>
+  National Key Laboratory of Unmanned Aerial Vehicle Technology
+-->
+<robot>
+  <!-- This file is a placeholder which is included by default from
+       husky.urdf.xacro. If a robot is being customized and requires
+       additional URDF, set the HUSKY_URDF_EXTRAS environment variable
+       to the full path of the file you would like included. -->
+</robot>

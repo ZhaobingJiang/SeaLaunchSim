@@ -1,0 +1,5 @@
+#
+# Original author: Jiaqing "Lance" Wang <jiaqing.wang@sjtu.edu.cn>
+# National Key Laboratory of Unmanned Aerial Vehicle Technology
+#
+controller_joint_names: ['', ]

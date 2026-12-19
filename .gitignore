@@ -1,0 +1,29 @@
+# Catkin outputs and workspace-local metadata
+/build/
+/devel/
+/install/
+/logs/
+/.catkin_tools/
+
+# Assistant/editor state is local to a developer machine
+/.agents/
+/.claude/
+/.codex/
+/.idea/
+/.vscode/
+
+# Standard generated files
+**/__pycache__/
+*.py[cod]
+*.bag
+*.log
+.DS_Store
+
+# Working-copy-only material kept out of the source repository
+/experiments/
+/无人机模型/
+/水下筒/
+/GUI_Demo_Results/work/
+
+# Compiled shared libraries
+*.so

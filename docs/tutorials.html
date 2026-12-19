@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>教程 — SeaLaunchSim</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.gif" alt="SeaLaunchSim"/>
+      <span>SeaLaunchSim<small>面向海面发射的折叠无人机发射过程智能控制及精细化仿真平台</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="architecture.html">架构</a>
+      <a href="robots.html">机器人</a>
+      <a href="tutorials.html">教程</a>
+      <a href="installation.html">安装</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="container">
+    <h1>教程：从零运行一次海面发射仿真</h1>
+    <p>以下命令假定已按 <a href="installation.html">安装页</a> 完成构建，并执行 <code>source devel/setup.bash</code>。</p>
+  </div>
+</div>
+
+<main class="content">
+  <div class="container">
+    <h2>1. 启动湖面场景</h2>
+    <p>无头（服务器/远程）模式：</p>
+    <pre><code>roslaunch sealaunch_gazebo sealaunch_mini_lake.launch gui:=false paused:=false</code></pre>
+    <p>图形界面模式（本机桌面或 WSLg）：</p>
+    <pre><code>roslaunch sealaunch_gazebo sealaunch_mini_lake.launch gui:=true paused:=false</code></pre>
+    <p>场景加载后会生成 <code>/gzserver</code>、<code>/sealaunch_mini</code> 等节点，并加载统一流体动力、相位切换、波浪场与电机模型。</p>
+
+    <h2>2. 让 SeaLaunch-Mini 从水面起飞</h2>
+    <p>最小起飞指令：发布一个 20 Hz 的位置目标，将机体从水面（z ≈ −0.089 m）拉到空中（z = 2.0 m）。</p>
+    <pre><code>rostopic pub -r 20 /sealaunch_mini/command/pose geometry_msgs/PoseStamped \
+'{header: {frame_id: "world"}, pose: {position: {x: 0.0, y: 0.0, z: 2.0}, orientation: {w: 1.0}}}'</code></pre>
+    <p>观察位姿：</p>
+    <pre><code>rostopic echo -n 1 /sealaunch_mini/ground_truth/pose
+rostopic echo -n 1 /sealaunch_mini/odometry_sensor1/odometry</code></pre>
+    <p>典型响应：约 0.7 s 进入 <code>ABOVE</code>，随后稳定在 z ≈ 1.94 m。</p>
+
+    <h2>3. 查询相位与跨介质力</h2>
+    <p>相位事件与相位采样：</p>
+    <pre><code>rostopic echo /sealaunch_mini/transmedia/phase
+rosservice call /sealaunch_mini/transmedia/get_phase_sample "{}"</code></pre>
+    <p>水动力/浮力/波浪力查询：</p>
+    <pre><code>rosservice list | grep -E "hydrodynamics|phase|wave"
+rosservice call /sealaunch_mini/get_hydrodynamics_forces "{}"</code></pre>
+    <p>返回字段包括浮力 <code>buoyancy_z</code>、波浪力 <code>wave_z</code>、阻尼力、附加质量与浸没比 <code>submersion_ratio</code>，可直接用于发射过程评估。</p>
+
+    <h2>4. 一键复现 GUI 案例并输出图片/视频</h2>
+    <p>仓库 <code>GUI_Demo_Results/</code> 提供完整可复现资产。以湖面案例为例：</p>
+    <pre><code># 终端 A：启动 GUI 场景
+roslaunch sealaunch_gazebo sealaunch_mini_lake.launch gui:=true paused:=false
+
+# 终端 B：运行 10 s 遥测采集 + 起飞脚本
+python3 GUI_Demo_Results/scripts/run_demo.py \
+    --world sealaunch_lake_view --seconds 10 \
+    --out SeaLaunchSim_demo_takeoff.csv</code></pre>
+    <p>WSLg 下若需抓取真实 GUI 窗口，可使用 <code>GUI_Demo_Results/scripts/capture_xwd.sh</code>（X11 窗口抓帧，约 6.6 fps），随后用 <code>postprocess.py</code> 叠加标题条、生成 MP4/GIF 与曲线。完整步骤见 <code>GUI_Demo_Results/README.md</code>。</p>
+    <div class="callout">若在无显示环境运行，可只用无头模式完成遥测与曲线；GUI 截图/GIF 需要 X11 桌面或 WSLg。</div>
+
+    <h2>5. 波浪环境案例</h2>
+    <pre><code>roslaunch sealaunch_gazebo sealaunch_mini_wavetakeoff.launch gui:=true paused:=false</code></pre>
+    <p>该场景使用 <code>sealaunch_lake_waves_view.world</code>，加载 <code>libsealaunch_wavefieldmodel_plugin.so</code>。在同样 2.0 m 起飞指令下，机体先随波起伏（z ≈ −0.25 m），再穿越波面并爬升悬停；波浪力峰值约 −10.08 N。</p>
+
+    <h2>6. 相位切换（PSC）与发射流程试验</h2>
+    <pre><code>roslaunch sealaunch_gazebo sealaunch_mini_psc_trial.launch</code></pre>
+    <p>PSC 用于验证“水面—出水—空中”相位切换与发射时序；可结合 <code>get_phase_sample</code> 与发射流程脚本进行状态机测试。</p>
+
+    <h2>7. 其他平台与 HIL</h2>
+    <table>
+      <thead><tr><th>目的</th><th>命令</th></tr></thead>
+      <tbody>
+        <tr><td>固定翼基础仿真</td><td><code>roslaunch sealaunch_gazebo sealaunch_f.launch</code></td></tr>
+        <tr><td>三域平台</td><td><code>roslaunch sealaunch_gazebo sealaunch_husky.launch</code></td></tr>
+        <tr><td>水下 ROV</td><td><code>roslaunch sealaunch_gazebo sealaunch_rexrov_sim.launch</code></td></tr>
+        <tr><td>PX4/MAVLink HIL</td><td><code>roslaunch sealaunch_gazebo sealaunch_f_hitl.launch</code> 或 <code>sealaunch_mini_hil.launch</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>7. 场景切换（九场景）</h2>
+    <p>2026-12-18 起，图形界面内置 9 个场景：湖面·晴空/晨曦/黄昏/星夜（1–4）与海洋·晨曦/晴天/黄昏/星夜/银河（5–9）。
+    在 Gazebo 窗口按数字键 <code>1</code>–<code>9</code>，或点击顶部「场景切换」胶囊栏即可切换；每次切换会重启 Gazebo 世界，HUD 自动高亮当前场景。</p>
+    <pre><code># 直接启动某一场景（等效于按键/点击胶囊）
+bash GUI_Demo_Results/scripts/run_scene.sh ocean_milky
+bash GUI_Demo_Results/scripts/run_scene.sh ocean_dawn
+bash GUI_Demo_Results/scripts/run_scene.sh lake_clear
+
+# 或只发一次切换请求（内部调用 switch_scene.sh）
+bash GUI_Demo_Results/scripts/switch_scene.sh ocean_sunny</code></pre>
+    <ul>
+      <li><b>海洋·晨曦 / 晴天 / 黄昏 / 星夜</b>：<code>sealaunch_ocean_view.world</code>，SkyX 6.33/11/19/22 h，含海岛与 Gerstner 波浪；</li>
+      <li><b>海洋·银河</b>：<code>sealaunch_ocean_milky_view.world</code>，关闭 SkyX，改用 <code>model://sealaunch_sky</code> 的 ESO 银河全景天球；</li>
+      <li>切换耗时约 35–50 s（WSLg 软件渲染下重启加载）；截图建议等待 45 s 以上。银河贴图 <b>© ESO/S. Brunier, CC BY 4.0</b>。</li>
+      <li>完整参数、验证记录与已知观感问题见 <code>GUI_Demo_Results/Ocean_Scenes_CN.md</code>。</li>
+    </ul>
+
+    <h2>8. 波浪实验室（无无人机，7 种波型）</h2>
+    <p>2026-12-18 新增。只保留海面、岛屿与天空，隐去无人机与飞行坐标，用于生成和观察多种波浪；按 <code>1</code>–<code>7</code> 或点击顶部胶囊即时切换，3D 海面与 HUD 实时波面曲线同步更新。2026-12-19 起默认 <b>P-M 不规则波谱</b>；规则波优先 Stokes 二阶，不规则波优先 P-M。</p>
+    <pre><code># 启动波浪实验室（默认 P-M 谱；键位：1 Stokes / 2 Gerstner / 3 长涌浪 / 4 多向 / 5 Airy / 6 P-M / 7 JONSWAP）
+bash GUI_Demo_Results/scripts/run_wave_lab.sh
+
+# 直接调用 Gazebo 波浪服务（HUD 内部也走该接口）
+rosservice call /gazebo/set_wave_parameters "{number: 3, amplitude: 0.26, period: 7.5, phase: 0.0, direction_x: 1.0, direction_y: 0.0, scale: 1.25, angle: 0.65, steepness: 0.55}"</code></pre>
+    <ul>
+      <li><b>规则波（键 1–5）</b>：Stokes 二阶、Gerstner 摆线、长涌浪、多向规则叠加、线性 Airy（优先 Stokes 二阶）；</li>
+      <li><b>不规则波谱（键 6–7）</b>：Pierson–Moskowitz（默认）、JONSWAP，按 3 分量离散近似；</li>
+      <li>世界 <code>sealaunch_wave_lab.world</code> 不含无人机/飞行插件；HUD 采用 Ogre overlay，左下实时绘制 <code>η(x,t)</code>（±40 m，±0.9 m，2026-12-19 起缩为 456×180 小窗）；</li>
+      <li>完整参数表、实现与已知限制见 <code>GUI_Demo_Results/Wave_Lab_CN.md</code>，组图见 <code>GUI_Demo_Results/SeaLaunchSim_波浪实验室_组图.png</code>。</li>
+    </ul>
+
+    <h2>9. 浮筒 50 m 深释放 HUD v3（当前）与录屏 · v2 历史</h2>
+    <p><b>2026-12-19 v3（当前）</b>：先恢复最早两段视频的显示效果 —— <b>固定广角</b> = 世界固定机位 (-4.5, -4.5, 0.50) 只转向浮筒（深水亮蓝 SkyX 水体内远处小浮筒，水面绿岛/白云/海面）；<b>相机跟拍</b> = 相对机位 (-4.5, -4.5, +0.50) 随浮筒平移、眼高 max(0.50, bz+0.50)，水面与最早跟拍同构图。不切 SkyX / 不改背景 / 不补光（v2 的深蓝背景、三盏水下补光、水线环、近距 3/4 机位全部移除）。子界面重排：左侧 <b>216×252 波浪模型菜单</b> @ (10,140)（两列 7 胶囊 + 当前波型读数）、右侧 <b>360×620 遥测</b> @ (W−372,54)、右上「面板」<b>抽屉 300×226</b> @ (W−312,50)（T/F/W/B 显隐 + C 固定广角↔相机跟拍）、跟随状态卡 304×184（贴浮筒左侧）、波面参数卡 436×256 @ (14,H−268)、品牌卡 520×122 @ (8,10)（2026-12-19 新署名版）。实测：Run A 固定广角全程 + 键盘 UI；Run B 相机跟拍 + xdotool 鼠标点击（菜单/抽屉/checkbox/相机）。成片：<code>GUI_Demo_Results/SeaLaunchSim_浮筒50m_HUD_v3_固定广角_1080p.mp4</code>（57.06 s）、<code>..._HUD_v3_相机跟拍_1080p.mp4</code>（57.05 s）；组图 <code>SeaLaunchSim_浮筒HUD_v3_组图.png</code>、<code>..._v3_交互_组图.png</code>；原始帧 <code>GUI_Demo_Results/hud_v3/</code>；文档 <code>GUI_Demo_Results/Buoy_HUD_v3_CN.md</code>。</p>
+    <p><b>以下为 v2 历史记录（布局/相机数值已过时）：</b>2026-12-19 v2 重设计。该场景只用 <code>SEALAUNCH_FOLLOW_TOPIC</code> 进入“buoy-rise 模式”：
+    <b>默认固定广角</b>（原 (-4.5,-4.5) 方位、6.4 m 定距，随浮筒升降；近水面平滑抬高并恢复 SkyX），可选近距跟拍；
+    右侧 <b>448×620 遥测面板</b>（z、v_z/|v_h|、a_z/|a_h|、roll/pitch/yaw 四图，破水自动标记，60 s 滑动）、
+    跟随浮筒的 <b>304×184 状态卡</b>（Camera::Project + 平滑 + 箭头；高度/垂速/加速度/浸没比/姿态/浮力/水下-水上占比）、
+    左下 <b>436×256 波面参数卡</b>（模型/谱公式、实时 η(0,t)、Hs/Tp/λ/a/scale/Δθ/主向/S、150 柱曲线），
+    单行 7 模型胶囊 + 400×90 品牌卡 + 开关面板（300×226）；默认 P-M 谱。</p>
+    <pre><code># 启动：-50 m 随机姿态释放 + 固定广角（默认）/ 近距跟拍 + 动态 HUD
+bash GUI_Demo_Results/scripts/run_rise_gui.sh
+
+# 交互（Gazebo 窗口）：
+#   P / Tab 或点“面板” = 开关面板
+#   T 遥测曲线   F 浮筒状态卡   W 实时波面与参数   B 品牌标题
+#   C 相机切换（固定广角 ↔ 近距跟拍）   1–7 切换波浪模型
+
+# 只看遥测（50 Hz，Gazebo transport；&lt;world&gt; = sealaunch_buoy_rise_video）
+gz topic -e /gazebo/sealaunch_buoy_rise_video/buoy/telemetry/position
+gz topic -e /gazebo/sealaunch_buoy_rise_video/buoy/telemetry/velocity
+gz topic -e /gazebo/sealaunch_buoy_rise_video/buoy/telemetry/acceleration
+gz topic -e /gazebo/sealaunch_buoy_rise_video/buoy/telemetry/attitude
+gz topic -e /gazebo/sealaunch_buoy_rise_video/buoy/telemetry/aux
+
+# 抓 Gazebo 窗口（WSL 无 ffmpeg；xwd 后在 Windows 转 PNG）
+xwd -id 0xe0000f -out hud.xwd</code></pre>
+    <ul>
+      <li><b>固定广角</b>：方位 (-4.5,-4.5)、6.4 m 定距、26° 垂直 FOV；垂直偏移水下 +0.85 m → 水面 +1.55 m（相机 z ≥ 0.62 m）；
+        相机每帧 15% 插值平滑；world 内 <code>&lt;track_visual&gt;</code> 已删除，全部由 HUD 控制。</li>
+      <li><b>可见性</b>：深水关 SkyX、深蓝背景、三盏水下补光；青色水线环（R=0.48 m，无碰撞）随浮筒与波面；水下暗/水上亮。
+        近水面平滑恢复 SkyX（海面、绿岛、白云）。</li>
+      <li><b>开关面板</b>：4 项显隐（T/F/W/B）+ 相机二选（固定广角/近距跟拍）。固定广角时面板在左侧 (34,182)，近距跟拍时自动移到上方 (460,84)，不遮挡跟随卡。
+        面板打开时优先处理复选框/按钮/关闭 ×，空白区吞掉事件避免误触背后胶囊。</li>
+      <li><b>兼容模式</b>：不设 <code>SEALAUNCH_FOLLOW_TOPIC</code> 时（<code>run_wave_lab.sh</code> / <code>run_buoy_lab.sh</code>）
+        HUD 自动隐藏遥测/跟随卡；面板中 T/F 与相机按钮灰显并标“仅浮筒场景”，W/B/P 与 1–7 可用；键盘 1–7 与点击胶囊切换均生效。</li>
+      <li>实现、数据契约、录屏重编码、验收与已知限制见 <code>GUI_Demo_Results/Buoy_HUD_CN.md</code>；
+        主组图 <code>GUI_Demo_Results/SeaLaunchSim_浮筒HUD重设计_组图.png</code>，开关面板组图 <code>GUI_Demo_Results/SeaLaunchSim_浮筒HUD_开关面板_组图.png</code>，
+        成片 <code>GUI_Demo_Results/SeaLaunchSim_浮筒50m_HUD重设计_1080p.mp4</code>（58.6 s / 25 fps / 1080p），原始帧 <code>GUI_Demo_Results/hud_v2/</code>。</li>
+    </ul>
+
+    <h2>10. 常见问题</h2>
+    <ul>
+      <li><b>模型贴图丢失 / 机体不可见</b>：确认已执行安装页的“网格拷贝”步骤（<code>sudo cp -r .../sealaunch_mini/meshes /root/sealaunch_meshes</code>）。</li>
+      <li><b>Gazebo 黑屏或段错误（WSLg）</b>：使用软件渲染：<code>export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe</code>。</li>
+      <li><b>gazebo_ros 找不到 / CMake 找到 Anaconda</b>：确保 WSL 内不继承 Windows PATH，并 <code>source /opt/ros/noetic/setup.bash</code>。</li>
+      <li><b>启动缓慢</b>：首次编译/首次加载模型需要 15–20 s；无头模式会显著加快。</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div>© 2026 无人飞行器技术全国重点实验室 &amp; 南京欧帕提亚信息科技有限公司 · SeaLaunchSim</div>
+    <div>开发单位：无人飞行器技术全国重点实验室 &amp; 南京欧帕提亚信息科技有限公司 &nbsp;·&nbsp; 开发者：昌敏、江召兵、蔡金延、王亮</div>
+    <div>基于上海交通大学海洋学院NezhaSim开源平台开发（BSD-3-Clause） · <a href="https://github.com/panzerjagerWang/NezhaSim-An-All-Domain-Simulator">上游仓库</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

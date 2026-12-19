@@ -1,0 +1,26 @@
+// SeaLaunchSim Milky Way sky dome material.
+// Texture: ESO/S. Brunier 360-degree Milky Way panorama (eso0932a), CC BY 4.0.
+// The sphere is viewed from the inside, so hardware culling is disabled and the
+// material is unlit. Depth writes are disabled so the dome never occludes the
+// robot or the ocean; depth testing keeps the sea/robot in front of the dome.
+material SeaLaunch/MilkyWay
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      depth_write off
+      depth_check on
+      fog_override true
+      cull_hardware none
+      cull_software none
+      texture_unit
+      {
+        texture ../textures/milkyway.jpg
+        tex_address_mode wrap
+        filtering trilinear
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!--
+  Original author: Jiaqing "Lance" Wang <jiaqing.wang@sjtu.edu.cn>
+  National Key Laboratory of Unmanned Aerial Vehicle Technology
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find uuv_gazebo_ros_plugins)/urdf/fin_snippets.xacro"/>
+  <xacro:include filename="$(find uuv_gazebo_ros_plugins)/urdf/thruster_snippets.xacro"/>
+  <xacro:include filename="$(find uuv_gazebo_ros_plugins)/urdf/battery_snippets.xacro"/>
+  <xacro:include filename="$(find uuv_gazebo_ros_plugins)/urdf/misc.xacro"/>
+</robot>
