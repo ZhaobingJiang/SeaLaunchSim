@@ -10,7 +10,7 @@
 | 英文全称 | **SeaLaunchSim: An All-Domain Simulator for Sea-Surface Launch of Folding UAVs** |
 | 中文平台名 | **面向海面发射的折叠无人机发射过程智能控制及精细化仿真平台** |
 | 开发单位 | **无人飞行器技术全国重点实验室**（National Key Laboratory of Unmanned Aerial Vehicle Technology） & **南京欧帕提亚信息科技有限公司** |
-| 开发者 | **昌敏、江召兵、蔡金延、王亮** |
+| 开发者 | **昌敏、江召兵、蔡金延、王亮、杨旭凯** |
 | 开源平台归因 | **基于上海交通大学海洋学院NezhaSim开源平台开发** |
 | ROS 工作空间 | `sealaunch_ws` |
 | ROS 包 | `sealaunch_description`、`sealaunch_gazebo`、`sealaunch_plugins` |

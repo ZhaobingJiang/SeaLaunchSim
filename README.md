@@ -10,7 +10,7 @@
   ROS 1 Noetic · Gazebo 11 · C++/Python
 
   **开发单位：无人飞行器技术全国重点实验室 & 南京欧帕提亚信息科技有限公司**  
-  **开发者：昌敏、江召兵、蔡金延、王亮**  
+  **开发者：昌敏、江召兵、蔡金延、王亮、杨旭凯**  
   **基于上海交通大学海洋学院NezhaSim开源平台开发**
 
   National Key Laboratory of Unmanned Aerial Vehicle Technology
@@ -254,7 +254,7 @@ roslaunch sealaunch_gazebo sealaunch_f_hitl.launch
 本项目层面的署名：
 
 - **开发单位**：无人飞行器技术全国重点实验室（National Key Laboratory of Unmanned Aerial Vehicle Technology） & 南京欧帕提亚信息科技有限公司；
-- **开发者**：昌敏、江召兵、蔡金延、王亮；
+- **开发者**：昌敏、江召兵、蔡金延、王亮、杨旭凯；
 - **开源平台归因**：基于上海交通大学海洋学院NezhaSim开源平台开发。
 
 ## 许可

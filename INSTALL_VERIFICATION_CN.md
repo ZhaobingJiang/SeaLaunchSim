@@ -50,7 +50,7 @@ WSLg 版本 1.0.65，`DISPLAY=:0`，`xdpyinfo` 1440×900；Mesa D3D12 仅 GL 3.1
 
 - 源码、xacro、world、launch、CMake、package.xml、头文件、脚本、文档与品牌资源中，`NezhaSim` → `SeaLaunchSim`、`Nezha` → `SeaLaunch`、`Nezha Lab` → 无人飞行器技术全国重点实验室。
 - 实验室英文署名统一为：**National Key Laboratory of Unmanned Aerial Vehicle Technology / 无人飞行器技术全国重点实验室**。
-- 2026-12-19 品牌更新：中文平台全称改为 **面向海面发射的折叠无人机发射过程智能控制及精细化仿真平台**；开发单位为 **无人飞行器技术全国重点实验室 & 南京欧帕提亚信息科技有限公司**；开发者为 **昌敏、江召兵、蔡金延、王亮**；logo 最底端与文档页脚加入 **基于上海交通大学海洋学院NezhaSim开源平台开发**。新 logo（1024 方形 + 512 GIF）与 HUD 品牌卡（`brand_wave.png` 520×122、`brand.png` 436×105）由 `GUI_Demo_Results/scripts/make_logo_brand.py` 重生成，`catkin build sealaunch_gui --no-deps` 与 GUI 实拍复查通过（实拍样张 `GUI_Demo_Results/hud_v3/brand_2026-12-19_hud.png`）。
+- 2026-12-19 品牌更新：中文平台全称改为 **面向海面发射的折叠无人机发射过程智能控制及精细化仿真平台**；开发单位为 **无人飞行器技术全国重点实验室 & 南京欧帕提亚信息科技有限公司**；开发者为 **昌敏、江召兵、蔡金延、王亮、杨旭凯**；logo 最底端与文档页脚加入 **基于上海交通大学海洋学院NezhaSim开源平台开发**。新 logo（1024 方形 + 512 GIF）与 HUD 品牌卡（`brand_wave.png` 520×122、`brand.png` 436×105）由 `GUI_Demo_Results/scripts/make_logo_brand.py` 重生成，`catkin build sealaunch_gui --no-deps` 与 GUI 实拍复查通过（实拍样张 `GUI_Demo_Results/hud_v3/brand_2026-12-19_hud.png`）。
 - 构建验证：56 个包全部通过；无头与 GUI 两个案例均用新命名重新运行通过。
 - 保留旧称的位置（有意保留，属合规/历史记录）：`NOTICE`、`LICENSE`、`REBRANDING.md`、根 README 的“上游来源”与论文引用、本文档与旧版备份；`NezhaSim-Ubuntu20.04` 为本机 WSL 发行版名，未改。`docs/` 页脚与 logo 已改为“基于上海交通大学海洋学院NezhaSim开源平台开发”。
 - 模型贴图 `sealaunch_tex1.png` / `sealaunch_tex1_reverse.png` 已替换为实验室新署名，`docs/assets/img/` 与 `GUI_Demo_Results/` 中全部案例截图/视频均为新品牌重跑版。

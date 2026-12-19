@@ -32,7 +32,7 @@ Project attribution
   - 无人飞行器技术全国重点实验室
     (National Key Laboratory of Unmanned Aerial Vehicle Technology)
   - 南京欧帕提亚信息科技有限公司
-- Developers: 昌敏、江召兵、蔡金延、王亮
+- Developers: 昌敏、江召兵、蔡金延、王亮、杨旭凯
 - Platform attribution: 基于上海交通大学海洋学院NezhaSim开源平台开发
 - Upstream: NezhaSim (https://github.com/panzerjagerWang/NezhaSim-An-All-Domain-Simulator),
   Shanghai Jiao Tong University, School of Oceanography, BSD 3-Clause.
@@ -59,7 +59,7 @@ Contact / affiliation
 National Key Laboratory of Unmanned Aerial Vehicle Technology
 南京欧帕提亚信息科技有限公司
 
-Developers: 昌敏、江召兵、蔡金延、王亮
+Developers: 昌敏、江召兵、蔡金延、王亮、杨旭凯
 Platform attribution: 基于上海交通大学海洋学院NezhaSim开源平台开发
 
 Original author contact (for upstream code attribution):

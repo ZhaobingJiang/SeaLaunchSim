@@ -98,4 +98,4 @@ roslaunch sealaunch_gazebo sealaunch_buoy_lab.launch paused:=false
 
 ---
 
-SeaLaunchSim · 开发单位：无人飞行器技术全国重点实验室 & 南京欧帕提亚信息科技有限公司 · 开发者：昌敏、江召兵、蔡金延、王亮 · 基于上海交通大学海洋学院NezhaSim开源平台开发 · 2026-12-19
+SeaLaunchSim · 开发单位：无人飞行器技术全国重点实验室 & 南京欧帕提亚信息科技有限公司 · 开发者：昌敏、江召兵、蔡金延、王亮、杨旭凯 · 基于上海交通大学海洋学院NezhaSim开源平台开发 · 2026-12-19

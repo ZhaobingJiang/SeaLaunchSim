@@ -5,7 +5,7 @@
 
   **面向海面发射的折叠无人机发射过程智能控制及精细化仿真平台** — ROS 1 Noetic / Gazebo 11 implementation  
   **开发单位：无人飞行器技术全国重点实验室 & 南京欧帕提亚信息科技有限公司**  
-  **开发者：昌敏、江召兵、蔡金延、王亮**  
+  **开发者：昌敏、江召兵、蔡金延、王亮、杨旭凯**  
   **基于上海交通大学海洋学院NezhaSim开源平台开发**  
   National Key Laboratory of Unmanned Aerial Vehicle Technology
 </div>
