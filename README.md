@@ -44,7 +44,7 @@
 
 ```bash
 # 1. 获取仓库（目录名可按需调整；以下以 ~/sealaunch_ws 为例）
-git clone --recurse-submodules <repo-url> ~/sealaunch_ws
+git clone https://github.com/ZhaobingJiang/SeaLaunchSim.git ~/sealaunch_ws
 cd ~/sealaunch_ws
 
 # 2. 安装系统依赖（如尚未安装 ROS Noetic / Gazebo 11，请先按官方文档安装）
